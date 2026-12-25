@@ -24,6 +24,7 @@ import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, si
 import { io } from 'https://cdn.socket.io/4.8.1/socket.io.esm.min.js';
 import { firebaseConfig, IDW_API_URL } from './firebase-config.js';
 const $=id=>document.getElementById(id);
+let auth=null,currentUser=null,cloudSyncBusy=false,onlineSocket=null,onlineRoom='bharat-city';
 const fleet=[{id:'hatch',name:'Indian Hatchback',emoji:'🚗',price:0,color:0x28a878,max:22},{id:'sedan',name:'Premium Sedan',emoji:'🚘',price:900,color:0x3985c8,max:25},{id:'suv',name:'Rugged SUV',emoji:'🚙',price:1600,color:0xc28b3d,max:21},{id:'sport',name:'Sport Coupe',emoji:'🏎️',price:2600,color:0xd94e43,max:32},{id:'bike',name:'Street Bike',emoji:'🏍️',price:650,color:0x39b8d0,max:29},{id:'scooter',name:'City Scooter',emoji:'🛵',price:400,color:0xdca63c,max:18},{id:'jeep',name:'Hill 4x4',emoji:'🚜',price:2200,color:0x829b50,max:23}];
 let data=JSON.parse(localStorage.getItem('idw-3d-save')||'null')||{coins:500,owned:['hatch'],selected:'hatch',engine:1,handling:1,paint:{},xp:0};
 function save(){localStorage.setItem('idw-3d-save',JSON.stringify(data));$('coins').textContent=data.coins;renderGarage();if(currentUser)syncCloudSave()}
