@@ -27,3 +27,7 @@ This is an evolving single-player prototype, not yet a finished commercial open-
 
 ## What the owner needs to do
 No code changes or secrets are needed to test this build. Open the Pages link and refresh. A backend provider/account and its credentials will only be needed when we begin implementing live multiplayer, cloud profiles or payments.
+
+## Backend (multiplayer and payments)
+
+A Node.js backend foundation is available in [`server/`](server/): Firebase Admin login/profile verification, Socket.IO room server, Razorpay order/signature verification, webhook handling, and a Render deployment blueprint. It is **not live or connected to the GitHub Pages game yet**. Follow [`server/README.md`](server/README.md) and configure private environment secrets on your hosting provider. Never commit service-account or payment secrets.
