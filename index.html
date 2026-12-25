@@ -20,6 +20,39 @@ body{background:#080e14;color:#f5f7f8;font-family:Inter,ui-sans-serif,system-ui,
 .heading,.panel{max-width:1040px}.panel{background:linear-gradient(145deg,#182630,#101920);border-color:#344650;border-radius:14px}.screen input{background:#0b1319;color:#fff;border:1px solid #465761;border-radius:9px}.screen button{cursor:pointer;transition:filter .15s,transform .15s}.screen button:hover{filter:brightness(1.08)}
 @media(max-width:680px){.hero-copy{grid-template-columns:1fr;gap:0}.hero-art{height:130px;margin-top:-5px}.hero-car{font-size:88px}.road-mark{height:55px}.pro-hero h1{font-size:52px}.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mission-tile{min-height:185px;padding:13px}.mission-tile b{font-size:15px}.mission-tile .muted{font-size:10px}.hero-foot{gap:10px}.hero-foot span{font-size:8px}}
 @media(max-width:370px){.mission-grid{grid-template-columns:1fr}.mission-tile{min-height:150px}}
+
+/* Arcade driving-game menu refresh: original IDW art direction */
+body{background:#9fc7dc;color:#f8fbff;font-family:Arial,Helvetica,sans-serif}
+.top{height:58px;background:linear-gradient(180deg,#122e48f5,#174767ed);border-bottom:2px solid #75b6d2;box-shadow:0 4px 14px #102b4455}
+.brand{font-size:13px;text-shadow:0 2px 3px #061a2a}.brand span{color:#ffdf75}
+.wallet{color:#ffe58a;background:linear-gradient(#315f7c,#173e5b);border:1px solid #8fc3dc;border-radius:8px;box-shadow:inset 0 1px #ffffff45}
+.screen{inset:58px 0 0;padding:12px 14px 24px;background:linear-gradient(180deg,#9ed0e6 0%,#d6e8e9 40%,#789a9b 41%,#405e67 100%);color:#fff}
+.pro-hero{max-width:780px;min-height:320px;margin:0 auto 15px;padding:17px 22px 12px;border:2px solid #d8f1ff;border-radius:14px;background:linear-gradient(180deg,#4a9bc2 0%,#9bd0df 54%,#486c78 55%,#263f4d 100%);box-shadow:0 8px 18px #102c3b66,inset 0 1px #fff9;position:relative}
+.pro-hero:after{content:"";position:absolute;left:0;right:0;bottom:34px;height:2px;background:#e9f4d5;opacity:.75}
+.pro-hero .eyebrow{color:#fff2b3;text-shadow:0 1px 3px #18384b;font-size:10px}
+.hero-copy{grid-template-columns:.85fr 1.15fr;min-height:245px;gap:4px}
+.pro-hero h1{font-size:clamp(32px,6vw,54px);letter-spacing:-1.8px;line-height:.94;margin:12px 0;text-shadow:0 3px 5px #183548}
+.pro-hero h1 em{color:#fff1a4}
+.pro-hero .muted{color:#effaff;font-weight:650;text-shadow:0 1px 2px #1b4557;font-size:12px}
+.pro-hero button,.screen button:not(.ctrl){border-radius:8px;border:1px solid #fff8;background:linear-gradient(180deg,#ffe58a,#efa92f);color:#4a2d08;box-shadow:0 3px 0 #9d641d,0 5px 10px #142f3e55;font-weight:950;text-shadow:0 1px #fff8}
+.pro-hero button.alt,.screen button.alt{background:linear-gradient(#4f91b5,#205477);color:#fff;border-color:#b6e2f3;box-shadow:0 3px 0 #143b57,0 5px 10px #142f3e55;text-shadow:0 1px 2px #102d42}
+.hero-art{height:230px;background:radial-gradient(ellipse at 50% 65%,#e9f5edaa,transparent 56%);overflow:hidden}
+.road-mark{height:100px;width:115%;background:repeating-linear-gradient(90deg,#3c464a 0 22%,#d9d7c5 22% 23%,#3c464a 23% 46%);border-top:4px solid #d7e2dd;border-bottom:4px solid #d7e2dd;transform:rotate(-12deg);opacity:.9}
+.hero-car{font-size:clamp(100px,17vw,158px);filter:drop-shadow(0 15px 7px #102a3b99);transform:rotate(-5deg) translateY(-7px)}
+.hero-chip{background:linear-gradient(#fff1a8,#f3b43c);border:2px solid #fff;color:#553a0b;box-shadow:0 3px 8px #1235}
+.hero-foot{border-top:1px solid #ffffff88;color:#effaff;text-shadow:0 1px 2px #183548}
+.section-head{max-width:780px;margin:15px auto 8px;align-items:center}.section-head h2{font-size:20px;margin:2px 0;text-shadow:0 2px 3px #23495d}.section-tag{color:#f6ffff;text-shadow:0 1px 3px #23495d}
+.cards{max-width:780px;gap:9px}.mission-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mission-tile{min-height:142px;padding:12px;border:2px solid #d6f1ff;border-radius:11px;background:linear-gradient(180deg,#65a9c8,#286184);box-shadow:0 4px 0 #17415d,0 7px 12px #173d5155;color:#fff;text-shadow:0 1px 2px #14364b}
+.mission-tile.featured{background:linear-gradient(180deg,#f7d77a,#bd7c2c);border-color:#fff0b8;color:#39250c;text-shadow:0 1px #fff8;box-shadow:0 4px 0 #80501e,0 7px 12px #173d5155}
+.mission-icon{font-size:25px;margin-bottom:6px}.mission-no{color:#ffecad}.mission-tile.featured .mission-no{color:#6a4518}
+.mission-tile b{font-size:14px;margin:4px 0}.mission-tile .muted{color:#e8f7ff;font-size:10px;text-shadow:0 1px 2px #123}.mission-tile.featured .muted{color:#573b1b;text-shadow:none}
+.tile-cta{color:#fff0a6;font-size:9px}.mission-tile.featured .tile-cta{color:#54350d}
+.heading,.panel{max-width:780px}.panel{background:linear-gradient(180deg,#326e8c,#1d4964);border:2px solid #c5e8f5;border-radius:11px;box-shadow:0 4px 0 #153d55;color:#fff}.panel .muted{color:#dceef5}
+.screen input{background:#eaf6fb;color:#17364a;border:1px solid #8bbbd0;border-radius:7px}
+.section-head .eyebrow{color:#fff0ad;text-shadow:0 1px 3px #123}
+@media(max-width:680px){.pro-hero{min-height:0;padding:14px}.hero-copy{grid-template-columns:1fr;min-height:0}.hero-art{height:145px;margin-top:0}.hero-car{font-size:100px}.road-mark{height:65px}.pro-hero h1{font-size:43px}.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mission-tile{min-height:137px}.hero-foot{gap:9px}.hero-foot span{font-size:8px}}
+@media(max-width:370px){.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head><body><div id="app">
