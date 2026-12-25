@@ -23,10 +23,10 @@ Open https://monuchahar5.github.io/-Indian-Driving-World/ after GitHub Pages fin
 GitHub Pages should be set to **Deploy from a branch → main → /(root)**. Three.js is loaded from jsDelivr CDN, so the game needs an internet connection.
 
 ## Honest development status
-This is an evolving single-player prototype, not yet a finished commercial open-world simulator. Online multiplayer/private rooms, real player accounts and matchmaking, cloud saves, full police AI/challan rules, detailed pedestrian navigation, authentic separate mountain map, fully scripted taxi/delivery/parking objectives, towing, advanced vehicle physics and secure real-money purchases are still outstanding. Online play and payments require a backend, hosting and server-side validation.
+This is an evolving single-player prototype, not yet a finished commercial open-world simulator. Online multiplayer/private rooms, real player accounts and matchmaking, cloud saves, full police AI/challan rules, detailed pedestrian navigation, authentic separate mountain map, fully scripted taxi/delivery/parking objectives, towing and advanced vehicle physics are still outstanding. Payment processing and coin purchases have been removed by design.
 
 ## What the owner needs to do
-No code changes or secrets are needed to test this build. Open the Pages link and refresh. A backend provider/account and its credentials will only be needed when we begin implementing live multiplayer, cloud profiles or payments.
+No code changes or secrets are needed to test this build. Open the Pages link and refresh. A backend provider/account and its credentials will only be needed when live multiplayer and cloud profiles are implemented.
 
 ## Backend (multiplayer foundation)
 
