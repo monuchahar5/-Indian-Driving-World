@@ -18,7 +18,7 @@
 <div id="resultModal" class="modal"><div class="modalbox"><div class="eyebrow">MISSION COMPLETE</div><h2 id="resultTitle">Good driving!</h2><p id="resultText" class="muted"></p><button onclick="closeResult()">CONTINUE</button></div></div>
 </div>
 <script type="module">
-import * as THREE from 'three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
 import { io } from 'https://cdn.socket.io/4.8.1/socket.io.esm.min.js';
@@ -36,7 +36,7 @@ function joinOnlineRoom(){onlineRoom=($('roomCode').value||'bharat-city').trim()
 function leaveOnlineRoom(){if(onlineSocket){onlineSocket.disconnect();onlineSocket=null}remotePlayers.forEach(o=>scene&&scene.remove(o));remotePlayers.clear();$('onlineStatus').textContent='Disconnected'}
 function setupAccounts(){if(!firebaseConfig||!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith('YOUR_')){$('accountStatus').textContent='Firebase config required · Guest mode available';return}try{auth=getAuth(initializeApp(firebaseConfig));onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){$('accountStatus').textContent='Guest · Local save';return}$('accountStatus').textContent='Signed in · Loading profile';try{const token=await user.getIdToken();const r=await fetch(IDW_API_URL+'/api/profile',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();const cloud=await r.json();data={...data,...cloud};save();$('accountStatus').textContent='Signed in · Cloud profile loaded'}catch{$('accountStatus').textContent='Signed in · API not reachable'}})}catch(e){$('accountStatus').textContent='Firebase setup error: '+e.message}}
 $('coins').textContent=data.coins;
-let renderer,scene,camera,clock,player,police=null,worldObjects=[],traffic=[],pickups=[],pedestrians=[],signals=[],keys={},active=false,paused=false,mission='free',distance=0,runCoins=0,speed=0,roadTime=0,crashes=0,challans=0,weatherRain=false,dayLight=null,gear=1,collisionLock=0,missionElapsed=0,parkingBay=null;
+let renderer,scene,camera,clock,player,police=null,remotePlayers=new Map(),worldObjects=[],traffic=[],pickups=[],pedestrians=[],signals=[],keys={},active=false,paused=false,mission='free',distance=0,runCoins=0,speed=0,roadTime=0,crashes=0,challans=0,weatherRain=false,dayLight=null,gear=1,collisionLock=0,missionElapsed=0,parkingBay=null;
 const mat=(color,rough=.8)=>new THREE.MeshStandardMaterial({color,roughness:rough});
 const materials={road:mat(0x353b40),line:mat(0xe9dfbd),grass:mat(0x66804e),building:[mat(0xb9a58b),mat(0x8daba8),mat(0xc5a27c),mat(0x92999a)],glass:mat(0x9bc7d4,.3),black:mat(0x171c20),wheel:mat(0x101214),coin: new THREE.MeshStandardMaterial({color:0xffc62f,metalness:.65,roughness:.25}),white:mat(0xffffff)};
 function mesh(geo,material,x,y,z,parent=scene){let o=new THREE.Mesh(geo,material);o.position.set(x,y,z);parent.add(o);return o}
