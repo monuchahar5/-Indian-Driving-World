@@ -1,21 +1,21 @@
 # Indian Driving World 🇮🇳
 
-A mobile-friendly 2D driving game prototype built with vanilla HTML, CSS and JavaScript. No build tools or dependencies are required.
+A browser-based **3D driving game prototype** using Three.js. It is designed for mobile touch controls and desktop keyboard controls.
 
 ## Play
-Open [index.html](./index.html) in a modern browser, or enable GitHub Pages:
-1. Open repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select **main** and **/(root)**, then Save.
-4. Open the published Pages URL after deployment completes.
+Open [Indian Driving World](https://monuchahar5.github.io/-Indian-Driving-World/) after GitHub Pages finishes deploying.
 
-## Current playable features
-- Canvas-based top-down driving with keyboard and touch controls.
-- Free Drive, City Drive, Delivery Run and Hill Climb distance challenges.
-- Traffic obstacles, collectible coins, distance rewards and XP progression.
-- Garage with cars, bikes and off-road vehicles.
-- Engine, handling and brake upgrades.
-- Local progress saved in browser storage.
+## Current 3D build
+- Third-person 3D camera and drivable vehicle.
+- Procedurally generated city blocks, roads, buildings, trees and moving traffic.
+- Touch steering, accelerator and brake; keyboard support (WASD / arrow keys).
+- Open City, Delivery, Taxi, Hill, Time Trial and Parking mission entry points.
+- Vehicle showroom with cars, SUV, sports car, bike, scooter and off-road vehicle options.
+- Paint selection, engine and handling upgrades, coin rewards and local save.
+- Three.js is loaded from jsDelivr CDN, so an internet connection is required when loading the game.
 
-## Important limitations
-This is the first playable single-player build. Online multiplayer, live racing rooms, cloud saves, police AI, pedestrians, detailed parking lessons, real payment processing and a production vehicle-physics system are not implemented yet. True online multiplayer requires a backend/game server and player accounts; purchases require a secure payment provider and server-side verification.
+## Publish
+GitHub Pages should use **Deploy from a branch → main → /(root)**.
+
+## Development status
+This is a playable 3D single-player prototype, not a finished commercial open-world simulator. Online multiplayer/private rooms, real police pursuit and challan AI, pedestrians, full hill-world terrain, detailed mission objectives, cloud accounts, server-side economy and real-money purchases are not yet implemented. Those require additional gameplay systems and a secure backend.
