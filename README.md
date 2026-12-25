@@ -31,3 +31,12 @@ No code changes or secrets are needed to test this build. Open the Pages link an
 ## Backend (multiplayer foundation)
 
 A Node.js backend foundation is available in [`server/`](server/) for Firebase Admin authentication/profile and Socket.IO rooms. **Payment processing and coin purchases have been removed.** The backend is not deployed or connected to the GitHub Pages game yet. See [`server/README.md`](server/README.md) for setup.
+
+
+## New account and map foundations
+
+- Added email/password Firebase account UI, profile load/save client integration, and Socket.IO room/remote-player position relay client.
+- Added an independent mountain driving zone with a winding road and mountain terrain.
+- Traffic vehicles slow when the player approaches; police pursuit follows the player after repeated collisions.
+- Before accounts/cloud/multiplayer can connect, configure `firebase-config.js`, create Firebase Authentication + Firestore, and deploy `server/` using the Render blueprint. The included Firebase values are placeholders.
+- The current multiplayer is an early room/position relay, not production matchmaking or server-authoritative simulation. The vehicle bodies remain procedural primitives; licensed professional GLB car/bike assets and full production physics/testing are not yet included. Do not treat this as a finished commercial release.
