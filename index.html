@@ -107,8 +107,33 @@ body{background:#9fc7dc;color:#f8fbff;font-family:Arial,Helvetica,sans-serif}
 </div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 import { firebaseConfig, IDW_API_URL } from './firebase-config.js';
 const $=id=>document.getElementById(id);
+
+const gltfLoader=new GLTFLoader(),gltfAssetCache=new Map();
+const IDW_ASSETS={
+ car:'https://api.flockbay.com/bootstrap/library/models/v1/0f6e5b8f8f3f4d6e8f4a9b3f6c0f4e8b00000000000000000000000000000000/vehicle.glb',
+ suv:'https://api.flockbay.com/bootstrap/library/models/v1/3c20b1a2dda34b6e5073e6b2b679466a2c7923f02e8b89e37fff607904108b2d/suv.glb',
+ truck:'https://api.flockbay.com/bootstrap/library/models/v1/f62f5ac4078681291debe9cc237af591b3dc6f1b7ad7a69a71e03010d1393dfd/truck.glb',
+ sport:'https://api.flockbay.com/bootstrap/library/models/v1/0000000000000000000000000000000000000000000000000000000000000000/raceCarOrange.glb'
+};
+function loadIDWVehicle(target,kind='car'){
+ const url=IDW_ASSETS[kind]||IDW_ASSETS.car;if(!url||url.includes('/0000000000'))return;
+ let task=gltfAssetCache.get(url);if(!task){task=new Promise((resolve,reject)=>gltfLoader.load(url,g=>resolve(g.scene),undefined,reject));gltfAssetCache.set(url,task);}
+ task.then(source=>{
+  if(!target||!target.parent&&target!==player)return;
+  const model=source.clone(true),bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3());
+  if(!size.x||!size.y||!size.z)return;
+  const desired=kind==='truck'?new THREE.Vector3(2.05,1.75,4.05):kind==='suv'?new THREE.Vector3(2.05,1.72,3.75):new THREE.Vector3(1.92,1.28,3.55);
+  model.scale.set(desired.x/size.x,desired.y/size.y,desired.z/size.z);
+  model.position.set(0,-bounds.min.y*model.scale.y,0);
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=true;if(o.material){o.material.needsUpdate=true;}}});
+  for(const child of [...target.children])if(child.isMesh)target.remove(child);
+  target.add(model);target.userData.assetModel=model;target.userData.assetLoaded=true;
+ }).catch(err=>{console.warn('IDW 3D asset fallback:',kind,err?.message||err);});
+}
+
 let auth=null,currentUser=null,cloudSyncBusy=false,cloudSyncRevision=0,onlineSocket=null,onlineRoom='bharat-city',createUserWithEmailAndPassword=null,signInWithEmailAndPassword=null,signOut=null;
 const fleet=[{id:'hatch',name:'Indian Hatchback',emoji:'🚗',price:0,color:0x28a878,max:22},{id:'sedan',name:'Premium Sedan',emoji:'🚘',price:900,color:0x3985c8,max:25},{id:'suv',name:'Rugged SUV',emoji:'🚙',price:1600,color:0xc28b3d,max:21},{id:'sport',name:'Sport Coupe',emoji:'🏎️',price:2600,color:0xd94e43,max:32},{id:'bike',name:'Street Bike',emoji:'🏍️',price:650,color:0x39b8d0,max:29},{id:'scooter',name:'City Scooter',emoji:'🛵',price:400,color:0xdca63c,max:18},{id:'jeep',name:'Hill 4x4',emoji:'🚜',price:2200,color:0x829b50,max:23}];
 let data=JSON.parse(localStorage.getItem('idw-3d-save')||'null')||{coins:500,owned:['hatch'],selected:'hatch',engine:1,handling:1,paint:{},xp:0};
@@ -129,7 +154,7 @@ const mat=(color,rough=.8)=>new THREE.MeshStandardMaterial({color,roughness:roug
 const materials={road:mat(0x353b40),line:mat(0xe9dfbd),grass:mat(0x66804e),building:[mat(0xb9a58b),mat(0x8daba8),mat(0xc5a27c),mat(0x92999a)],glass:mat(0x9bc7d4,.3),black:mat(0x171c20),wheel:mat(0x101214),coin: new THREE.MeshStandardMaterial({color:0xffc62f,metalness:.65,roughness:.25}),white:mat(0xffffff)};
 function mesh(geo,material,x,y,z,parent=scene){let o=new THREE.Mesh(geo,material);o.position.set(x,y,z);parent.add(o);return o}
 function box(w,h,d,m,x,y,z,p=scene){return mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z,p)}
-function makeCar(color=0x28a878,bike=false){
+function makeCar(color=0x28a878,bike=false,assetKind=bike?'bike':'car'){
  const g=new THREE.Group(),body=mat(color,.3),dark=mat(0x171b20,.72),rubber=mat(0x090b0d,.92),chrome=new THREE.MeshStandardMaterial({color:0xb9c4c8,metalness:.78,roughness:.24}),lamp=new THREE.MeshStandardMaterial({color:0xfff1c2,emissive:0x66552c,roughness:.2}),tail=new THREE.MeshStandardMaterial({color:0xb51f18,emissive:0x4a0804});
  const sphere=(r,m,x,y,z,scale=[1,1,1])=>{let o=mesh(new THREE.SphereGeometry(r,16,12),m,x,y,z,g);o.scale.set(...scale);return o};
  if(bike){
@@ -142,7 +167,7 @@ function makeCar(color=0x28a878,bike=false){
   for(let x of [-.65,.65]){box(.42,.16,.07,lamp,x,.87,1.79,g);box(.34,.14,.07,tail,x,.83,-1.82,g);sphere(.12,body,x*1.48,1.35,.1,[1,.7,.8])}
   for(let x of [-.98,.98])for(let z of [-1.12,1.12]){let tire=mesh(new THREE.CylinderGeometry(.39,.39,.24,24),rubber,x,.42,z,g);tire.rotation.z=Math.PI/2;let rim=mesh(new THREE.CylinderGeometry(.24,.24,.255,20),chrome,x,.42,z,g);rim.rotation.z=Math.PI/2;let cap=mesh(new THREE.CylinderGeometry(.11,.11,.26,16),dark,x,.42,z,g);cap.rotation.z=Math.PI/2;for(let a=0;a<5;a++){let spoke=box(.035,.035,.24,chrome,x,.42,z,g);spoke.rotation.y=a*Math.PI/5}}
  }
- g.userData.body=body;g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});return g
+ g.userData.body=body;g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});if(!bike)loadIDWVehicle(g,assetKind);return g
 }
 function building(x,z){let w=10+Math.random()*8,d=10+Math.random()*8,h=5+Math.random()*18,m=materials.building[Math.floor(Math.random()*materials.building.length)];let b=box(w,h,d,m,x,h/2,z);for(let yy=2;yy<h-1;yy+=2.5)for(let xx=-w/2+1.5;xx<w/2-1;xx+=3){let win=box(1.2,1,.12,materials.glass,x+xx,yy,z+d/2+.07);win.material=materials.glass}worldObjects.push(b)}
 function tree(x,z){let trunk=mesh(new THREE.CylinderGeometry(.25,.35,2,7),mat(0x64452d),x,1,z);let crown=mesh(new THREE.SphereGeometry(1.6,8,7),mat(0x3d7541),x,3,z);worldObjects.push(trunk,crown)}
@@ -155,7 +180,7 @@ for(let x=-240;x<=240;x+=96)for(let z=-240;z<=240;z+=96){let pole=mesh(new THREE
 // Distant rocky ridges frame the city skyline.
 for(let i=0;i<18;i++){let rock=mesh(new THREE.ConeGeometry(16+Math.random()*18,28+Math.random()*38,5),mat(0x66715f),-330+Math.random()*660,-2,((i%2)?-1:1)*(330+Math.random()*80));rock.rotation.z=(Math.random()-.5)*.18;worldObjects.push(rock)}
 }
-function makeTraffic(){for(let i=0;i<38;i++){let kind=i%11===0?'bike':i%13===0?'truck':i%5===0?'suv':i%3===0?'luxury':'sedan';let obj=makeCar([0xc84b40,0x4288c1,0xd6a33d,0xdadada,0x63976b,0x15191f,0x8b1e25,0xb9b9b9,0x252c36][i%9],kind==='bike');if(kind==='suv'){obj.scale.set(1.08,1.18,1.08);box(1.52,.12,.16,mat(0x171b20),0,1.76,-.42,obj);}if(kind==='luxury'){obj.scale.set(1.04,.94,1.14);box(1.48,.07,.12,mat(0xb9c4c8),0,.98,1.55,obj);}if(kind==='truck'){box(1.7,1.15,2.1,mat([0x9caaad,0x4b7587,0xc0a56b][i%3]),0,1.5,-.35,obj);}let horizontal=i%2===0;obj.position.set(horizontal?(Math.random()-.5)*450:Math.round((Math.random()-.5)*5)*48,0,horizontal?Math.round((Math.random()-.5)*5)*48:(Math.random()-.5)*450);obj.rotation.y=horizontal?Math.PI/2:0;scene.add(obj);traffic.push({obj,horizontal,dir:Math.random()<.5?1:-1,kind})}}
+function makeTraffic(){for(let i=0;i<38;i++){let kind=i%11===0?'bike':i%13===0?'truck':i%5===0?'suv':i%3===0?'luxury':'sedan';let obj=makeCar([0xc84b40,0x4288c1,0xd6a33d,0xdadada,0x63976b,0x15191f,0x8b1e25,0xb9b9b9,0x252c36][i%9],kind==='bike',kind==='suv'?'suv':kind==='truck'?'truck':kind==='luxury'?'sport':'car');if(kind==='suv'){obj.scale.set(1.08,1.18,1.08);box(1.52,.12,.16,mat(0x171b20),0,1.76,-.42,obj);}if(kind==='luxury'){obj.scale.set(1.04,.94,1.14);box(1.48,.07,.12,mat(0xb9c4c8),0,.98,1.55,obj);}if(kind==='truck'){box(1.7,1.15,2.1,mat([0x9caaad,0x4b7587,0xc0a56b][i%3]),0,1.5,-.35,obj);}let horizontal=i%2===0;obj.position.set(horizontal?(Math.random()-.5)*450:Math.round((Math.random()-.5)*5)*48,0,horizontal?Math.round((Math.random()-.5)*5)*48:(Math.random()-.5)*450);obj.rotation.y=horizontal?Math.PI/2:0;scene.add(obj);traffic.push({obj,horizontal,dir:Math.random()<.5?1:-1,kind})}}
 function makePedestrians(){for(let i=0;i<24;i++){
  const g=new THREE.Group(),shirt=mat([0xb84f3e,0x315f91,0xc49a38,0x39734e,0x8c5b8c][i%5]),skin=mat([0x9b6849,0xb77d59,0x754a35,0xc18a65][i%4]),pants=mat(i%3===0?0x293847:0x34302d),shoe=mat(0x171719),hair=mat(i%4===0?0x17130f:0x30251d);
  mesh(new THREE.CapsuleGeometry(.22,.53,5,9),shirt,0,1.12,0,g);mesh(new THREE.SphereGeometry(.19,16,12),skin,0,1.67,0,g);mesh(new THREE.SphereGeometry(.195,12,8),hair,0,1.78,-.035,g).scale.set(1,.58,1);mesh(new THREE.CylinderGeometry(.075,.08,.13,10),skin,0,1.47,0,g);
