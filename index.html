@@ -306,7 +306,7 @@ function addPlayerAvatar(){
  const bike=['bike','scooter'].includes(data.selected),scale=bike?.58:.54;
  playerAvatar=makeHuman(player,scale,0x244f82);
  // Bike rider sits centered over the saddle; car driver sits inside the cabin.
- playerAvatar.obj.position.set(bike?0:-.43,bike?.02:.12,bike?-.34:-.34);
+ playerAvatar.obj.position.set(bike?0:-.43,bike?.25:.12,bike?-.34:-.34);
  playerAvatar.obj.rotation.y=0;
  if(bike){
   playerAvatar.obj.rotation.x=-.10;
