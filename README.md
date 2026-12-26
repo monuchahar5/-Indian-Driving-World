@@ -1,13 +1,14 @@
 # Indian Driving World 🇮🇳
 
-A mobile-first browser **3D driving game prototype** built with Three.js.
+A mobile-first browser **3D Indian driving game prototype** built with Three.js, featuring an open procedural city and a separately loaded South Asian bazaar district.
 
 ## Play
 Open https://monuchahar5.github.io/-Indian-Driving-World/ after GitHub Pages finishes deploying.
 
 ## Current gameplay
 - Third-person 3D driving camera and keyboard/touch controls, with acceleration, braking, reverse, speed-sensitive steering, handbrake and gear indicator.
-- Procedural Indian-inspired city blocks, road grid, buildings, trees and distant hills.
+- Procedural Indian-inspired open city plus a real-scale CC0 South Asian bazaar district (shopfronts, jali balconies, shrine, stalls, road modules and street props) loaded as a GLB scene.
+- Detailed CC0 coupe-SUV GLB as the default player vehicle, with procedural/low-poly traffic and fallback vehicle meshes.
 - Moving road traffic, traffic lights and simple pedestrian ambience.
 - Car and bike-style vehicle models, showroom, paint selection and upgrades.
 - Open City, Delivery, Taxi, Hill, Parking and Time Trial objectives; Time Trial has a 120-second limit.
