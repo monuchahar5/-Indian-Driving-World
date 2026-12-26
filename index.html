@@ -182,9 +182,12 @@ const materials={road:new THREE.MeshStandardMaterial({color:0x777777,roughness:.
 
 function applyRoadPBR(){
  const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
- loader.load('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_03/asphalt_03_diff_2k.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,28);t.colorSpace=THREE.SRGBColorSpace;materials.road.map=t;materials.road.needsUpdate=true;},undefined,e=>console.warn('Road albedo unavailable; using optimized fallback',e));
- loader.load('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_03/asphalt_03_nor_gl_2k.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,28);materials.road.normalMap=t;materials.road.normalScale.set(.55,.55);materials.road.needsUpdate=true;},undefined,e=>console.warn('Road normal unavailable; using fallback',e));
- loader.load('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_03/asphalt_03_rough_2k.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,28);materials.road.roughnessMap=t;materials.road.needsUpdate=true;},undefined,e=>console.warn('Road roughness unavailable; using fallback',e));
+ const mobile=innerWidth<900,base='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_03/asphalt_03_';
+ loader.load(base+'diff_1k.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,28);t.colorSpace=THREE.SRGBColorSpace;materials.road.map=t;materials.road.needsUpdate=true;},undefined,e=>console.warn('Road albedo unavailable; using optimized fallback',e));
+ if(!mobile){
+  loader.load(base+'nor_gl_1k.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,28);materials.road.normalMap=t;materials.road.normalScale.set(.45,.45);materials.road.needsUpdate=true;},undefined,e=>console.warn('Road normal unavailable; using fallback',e));
+  loader.load(base+'rough_1k.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,28);materials.road.roughnessMap=t;materials.road.needsUpdate=true;},undefined,e=>console.warn('Road roughness unavailable; using fallback',e));
+ }
 }
 
 function mesh(geo,material,x,y,z,parent=scene){let o=new THREE.Mesh(geo,material);o.position.set(x,y,z);parent.add(o);return o}
